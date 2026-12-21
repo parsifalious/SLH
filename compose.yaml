@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: planner
+      POSTGRES_PASSWORD: local_demo_only
+      POSTGRES_DB: planner
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U planner -d planner"]
+      interval: 3s
+      timeout: 4s
+      retries: 20
+    volumes:
+      - teams-data:/var/lib/postgresql/data
+  planner:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      DATABASE_URL: postgresql://planner:local_demo_only@db:5432/planner
+      MS_CLIENT_ID: ${MS_CLIENT_ID:-}
+      MS_TENANT_ID: ${MS_TENANT_ID:-57081b5e-e66a-4993-8eaf-15b0b309293f}
+volumes:
+  teams-data:

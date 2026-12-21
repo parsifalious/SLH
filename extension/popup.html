@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><title>Student Life Helper</title
+  ><style>
+    body {
+      width: 355px;
+      padding: 14px;
+      margin: 0;
+      color: #201b36;
+      font: 14px/1.45 system-ui;
+      background: #fbfaff;
+    }
+    h2 {
+      margin: 0;
+      color: #5834ca;
+    }
+    button,
+    select {
+      font: inherit;
+      padding: 9px;
+      border: 1px solid #dcd4fa;
+      border-radius: 10px;
+      background: white;
+      color: #251e48;
+      cursor: pointer;
+      margin: 4px 2px;
+    }
+    select {
+      width: 99%;
+    }
+    #start,
+    #now {
+      background: #6038df;
+      color: white;
+    }
+    button:disabled {
+      opacity: 0.4;
+    }
+    #rows {
+      max-height: 245px;
+      overflow: auto;
+    }
+    article {
+      background: white;
+      padding: 8px;
+      border-bottom: 1px solid #ede7ff;
+      overflow-wrap: anywhere;
+    }
+    small {
+      display: block;
+      color: #524974;
+    }
+    #message { white-space:pre-line;overflow-wrap:anywhere;
+      color: #5731c6;
+    }
+    #stop {
+      color: #ae273f;
+    }
+    p {
+      margin: 10px 0;
+    }
+  </style>
+  <h2>Student Life Helper · 2.4.6</h2>
+  <div id="idle">
+    <p>
+      Открой «Задания» и планировщик в соседних вкладках. Расширение переключит
+      разделы, прокрутит список и вернётся обратно.
+    </p>
+    <label>Дедлайн с <input type="date" required id="since" value="2026-09-01"></label>
+    <small>Включая выбранный день. Задания без даты пропускаются.</small>
+    <button id="preview">Проверить 3 раздела</button>
+    <div id="settings" hidden>
+      <p id="account"></p>
+      <div id="rows"></div>
+      <p>
+        При запуске раз в минуту будут сохраняться все распознанные задания с
+        этой вкладки, включая новые. Родители с доступом увидят сроки и
+        названия.
+      </p>
+      <button id="start">Синхронизировать задания и материалы</button>
+    </div>
+  </div>
+  <div id="live" hidden>
+    <p>
+      Синхронизация с <b id="activeDate"></b> включена. Оставь обе вкладки открытыми. Предметы определяются автоматически.
+    </p>
+    <button id="now">Обновить сейчас</button
+    ><button id="stop">Остановить</button>
+  </div>
+  <button id="bulk-details">Быстрый импорт материалов</button>
+  <button id="full-details">Проверить все материалы заново</button>
+  <small>Быстрый импорт пропускает уже сохранённые материалы. Полная проверка пригодится, если преподаватель заменил файл.</small>
+  <button id="details">Импорт открытого задания</button>
+  <p id="message"></p>
+  <script src="popup.js"></script>
+</html>

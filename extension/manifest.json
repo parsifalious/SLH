@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Student Life Helper • Teams Sync",
+  "version": "2.4.9",
+  "description": "Синхронизирует видимые задания выбранной вкладки Teams с локальным Student Life Helper.",
+  "permissions": [
+    "scripting",
+    "storage",
+    "alarms",
+    "webNavigation",
+    "activeTab",
+    "tabs",
+    "debugger"
+  ],
+  "host_permissions": [
+    "http://localhost/*",
+    "https://teams.microsoft.com/*",
+    "https://teams.cloud.microsoft/*",
+    "https://assignments.onenote.com/*",
+    "https://assignment.onenote.com/*",
+    "https://assignments.microsoft.com/*",
+    "https://assignments.cloud.microsoft/*",
+    "https://*.teams.microsoft.com/*",
+    "https://*.teams.cloud.microsoft/*",
+    "https://*.assignments.onenote.com/*",
+    "https://assignments.edu.cloud.microsoft/*",
+    "https://assignments.teams.office.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Student Life Helper"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://assignments.onenote.com/*",
+        "https://assignment.onenote.com/*",
+        "https://assignments.microsoft.com/*",
+        "https://assignments.cloud.microsoft/*",
+        "https://*.assignments.onenote.com/*",
+        "https://assignments.edu.cloud.microsoft/*",
+        "https://assignments.teams.office.com/*"
+      ],
+      "js": [
+        "resource-tools.js",
+        "page-resources.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    }
+  ]
+}

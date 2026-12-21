@@ -1,0 +1,12 @@
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+*.db*
+*.sqlite*
+.env
+.env.*
+client-id.txt
+.DS_Store
+.git
+*.zip

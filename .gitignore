@@ -1,0 +1,29 @@
+# Local Python environments are OS/architecture-specific.
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Private runtime data and local credentials
+*.db
+*.db-*
+*.db.*
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+.env
+.env.*
+!.env.example
+client-id.txt
+*.pem
+*.key
+
+# Build artifacts and workstation files
+*.zip
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
